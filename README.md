@@ -1,5 +1,3 @@
-# Nexaura-
-A global digital media and entertainment platform covering breaking news, celebrity gossip, viral stories, videos, sports, music, lifestyle and creator culture.
 # NEXAURA
 ### Beyond The Headlines.
 
