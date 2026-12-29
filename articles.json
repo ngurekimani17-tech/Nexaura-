@@ -1,0 +1,23 @@
+
+[
+  {
+    "id": "welcome-to-nexaura",
+    "title": "Welcome to NEXAURA: Beyond The Headlines",
+    "category": "NEXAURA",
+    "excerpt": "Your new destination for news, entertainment, sports, music and culture.",
+    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000",
+    "author": "NEXAURA Editorial",
+    "date": "2026-12-29",
+    "content": "Welcome to NEXAURA. We bring together stories, culture and entertainment from Kenya, Africa and around the world. This is the beginning of a new media platform."
+  },
+  {
+    "id": "digital-culture",
+    "title": "The Rise of Digital Culture",
+    "category": "Trending",
+    "excerpt": "A look at how creators, online communities and digital media are shaping modern entertainment.",
+    "image": "https://images.unsplash.com/photo-1521334884684-d80222895322?w=1000",
+    "author": "NEXAURA Editorial",
+    "date": "2026-12-29",
+    "content": "Digital culture continues to create new ways for people to discover entertainment, share ideas and connect with audiences. NEXAURA will explore these developments through original stories and reporting."
+  }
+]
