@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXAURA Newsroom</title>
+<style>
+body {
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+  max-width:700px;
+  margin:auto;
+}
+h1 {color:#ff3030;}
+input,select,textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0 18px;
+  background:#181818;
+  color:white;
+  border:1px solid #444;
+  border-radius:6px;
+}
+textarea {min-height:160px;}
+button {
+  background:#ff3030;
+  color:white;
+  border:0;
+  padding:14px 22px;
+  font-weight:bold;
+  border-radius:6px;
+}
+#output {
+  background:#181818;
+  padding:15px;
+  margin-top:20px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+a {color:#ff3030;}
+</style>
+</head>
+<body>
+
+<a href="index.html">← NEXAURA HOME</a>
+
+<h1>NEXAURA NEWSROOM</h1>
+<p>Prepare your next story.</p>
+
+<label>Story headline</label>
+<input id="title" placeholder="Enter headline">
+
+<label>Category</label>
+<select id="category">
+<option>Gossip & Trending</option>
+<option>News</option>
+<option>Vlogs & Videos</option>
+<option>Sports</option>
+<option>Music</option>
+<option>Lifestyle & Culture</option>
+</select>
+
+<label>Story image URL</label>
+<input id="image" placeholder="Paste image link">
+
+<label>Short description</label>
+<textarea id="excerpt" placeholder="Write a short introduction"></textarea>
+
+<label>Full story</label>
+<textarea id="content" placeholder="Write your full story"></textarea>
+
+<label>Author</label>
+<input id="author" placeholder="Author name">
+
+<button onclick="prepareStory()">PREPARE STORY</button>
+
+<div id="output"></div>
+
+<script>
+function prepareStory() {
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const image = document.getElementById("image").value.trim();
+  const excerpt = document.getElementById("excerpt").value.trim();
+  const content = document.getElementById("content").value.trim();
+  const author = document.getElementById("author").value.trim();
+
+  if (!title || !excerpt || !content) {
+    alert("Please fill in the headline, description and story.");
+    return;
+  }
+
+  const story = {
+    id: "story-" + Date.now(),
+    title,
+    category,
+    excerpt,
+    image,
+    author: author || "NEXAURA Team",
+    date: new Date().toISOString().slice(0,10),
+    content
+  };
+
+  document.getElementById("output").textContent =
+    "COPY THIS STORY:\n\n" + JSON.stringify(story, null, 2);
+}
+</script>
+
+</body>
+</html>
