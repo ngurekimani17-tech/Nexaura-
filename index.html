@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="NEXAURA — News, gossip, entertainment, sports, music and culture.">
+<title>NEXAURA — Beyond The Headlines</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #ff263e;
+  --black: #090909;
+  --panel: #151515;
+  --muted: #aaa;
+  --cream: #f4eee8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topline {
+  background: var(--red);
+  color: #090909;
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+header {
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #292929;
+  background: #090909;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Bangers', cursive;
+  font-size: 43px;
+  letter-spacing: 3px;
+  color: var(--red);
+  transform: rotate(-2deg);
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+nav a:hover { color: var(--red); }
+
+.hero {
+  padding: 65px 6%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  background: radial-gradient(ellipse at 15% 30%, #35070d 0%, #090909 65%);
+}
+
+.kicker {
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(65px, 9vw, 115px);
+  line-height: .92;
+  letter-spacing: 2px;
+  margin: 18px 0;
+  text-transform: uppercase;
+}
+
+.hero h1 span { color: var(--red); }
+
+.hero p {
+  color: #b9b0ae;
+  max-width: 470px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  background: var(--red);
+  color: #090909;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  transform: rotate(-2deg);
+  transition: .2s;
+}
+
+.button:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.hero-image {
+  position: relative;
+  transform: rotate(2deg);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border: 5px solid var(--cream);
+  border-radius: 3px;
+}
+
+.sticker {
+  position: absolute;
+  bottom: -15px;
+  left: -20px;
+  background: var(--red);
+  color: #090909;
+  padding: 14px 18px;
+  font-family: 'Permanent Marker', cursive;
+  transform: rotate(-9deg);
+  font-size: 18px;
+}
+
+.section {
+  padding: 55px 6%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 27px;
+}
+
+.section-heading h2 {
+  font-family: 'Bangers', cursive;
+  font-size: 43px;
+  letter-spacing: 1px;
+}
+
+.section-heading h2 span { color: var(--red); }
+
+.section-heading small {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  background: var(--panel);
+  border: 1px solid #292929;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.news-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--red);
+}
+
+.news-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: .3s;
+}
+
+.news-card:hover img { transform: scale(1.04); }
+
+.card-content { padding: 18px; }
+
+.category {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  font-size: 20px;
+  margin: 10px 0;
+  line-height: 1.25;
+}
+
+.news-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vibe-banner {
+  margin: 15px 6%;
+  padding: 38px 25px;
+  background: var(--red);
+  color: #090909;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.vibe-banner h2 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(35px, 6vw, 65px);
+  letter-spacing: 2px;
+}
+
+.vibe-banner p {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 16px;
+}
+
+.creator-section {
+  background: #141010;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+}
+
+.creator-section .news-card { background: #1d1717; }
+
+footer {
+  padding: 40px 6%;
+  text-align: center;
+  color: var(--muted);
+}
+
+.footer-logo {
+  font-family: 'Bangers', cursive;
+  color: var(--red);
+  font-size: 45px;
+  letter-spacing: 3px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 5%;
+  }
+
+  nav { gap: 14px; }
+
+  nav a { font-size: 10px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 45px 6%;
+  }
+
+  .hero-image img { height: 300px; }
+
+  .news-grid { grid-template-columns: 1fr; }
+
+  .news-card img { height: 250px; }
+
+  .section { padding: 40px 6%; }
+
+  .section-heading h2 { font-size: 35px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  THE INTERNET HAS A NEW HOME FOR STORIES & CULTURE
+</div>
+
+<header>
+  <a class="logo" href="#">NEXAURA.</a>
+  <nav>
+    <a href="#news">News</a>
+    <a href="#videos">Videos</a>
+    <a href="#sports">Sports</a>
+    <a href="#lifestyle">Lifestyle</a>
+    <a href="#creators">Creators</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="kicker">Your world. Your culture. Your stories.</div>
+    <h1>BEYOND THE <span>HEADLINES.</span></h1>
+    <p>
+      From celebrity buzz and viral moments to sports,
+      music and the voices shaping culture.
+      This is where the conversation starts.
+    </p>
+    <a href="#news" class="button">Explore the world →</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000" alt="Live music and entertainment event">
+    <div class="sticker">IT'S A WHOLE VIBE!</div>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <div class="section-heading">
+    <h2>THE <span>BUZZ.</span></h2>
+    <small>01 / WHAT'S HAPPENING</small>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" alt="Fashion editorial">
+      <div class="card-content">
+        <span class="category">Celebrity & Gossip</span>
+        <h3>Everybody's talking. Are you listening?</h3>
+        <p>Celebrity culture, entertainment buzz and the stories behind the headlines.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800" alt="Portrait photography">
+      <div class="card-content">
+        <span class="category">Trending</span>
+        <h3>The faces and moments taking over your feed.</h3>
+        <p>Discover the people, conversations and viral moments shaping the internet.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800" alt="Newspaper and news">
+      <div class="card-content">
+        <span class="category">World News</span>
+        <h3>Stories that matter. From here to everywhere.</h3>
+        <p>News and perspectives from Kenya, Africa and across the globe.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="vibe-banner">
+  <h2>NOT JUST CONTENT. CULTURE.</h2>
+  <p>Scroll less. Discover more.</p>
+</div>
+
+<section class="section" id="videos">
+  <div class="section-heading">
+    <h2>WATCH <span>THIS.</span></h2>
+    <small>02 / PLAY IT LOUD</small>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=800" alt="City lifestyle">
+      <div class="card-content">
+        <span class="category">Vlogs</span>
+        <h3>Life through a different lens.</h3>
+        <p>Real people, places, experiences and stories.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800" alt="Concert audience">
+      <div class="card-content">
+        <span class="category">Entertainment</span>
+        <h3>Feel the energy.</h3>
+        <p>Interviews, performances and entertainment videos.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?w=800" alt="Music and fashion">
+      <div class="card-content">
+        <span class="category">Creators</span>
+        <h3>Meet the voices behind the camera.</h3>
+        <p>Discover fresh talent and original creator content.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="sports">
+  <div class="section-heading">
+    <h2>SPORTS & <span>SOUNDS.</span></h2>
+    <small>03 / GAME ON</small>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800" alt="Football stadium">
+      <div class="card-content">
+        <span class="category">Sports</span>
+        <h3>For the love of the game.</h3>
+        <p>Football culture, sports reporting and authorized highlights.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800" alt="Music performance">
+      <div class="card-content">
+        <span class="category">Music</span>
+        <h3>New sounds. New energy.</h3>
+        <p>Music releases, artists and the sounds moving culture.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800" alt="Concert performance">
+      <div class="card-content">
+        <span class="category">Live Culture</span>
+        <h3>Where the music comes alive.</h3>
+        <p>Concerts, events and entertainment experiences.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="lifestyle">
+  <div class="section-heading">
+    <h2>THE <span>LIFESTYLE.</span></h2>
+    <small>04 / LIVE YOUR STORY</small>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="Fashion style">
+      <div class="card-content">
+        <span class="category">Fashion</span>
+        <h3>Wear your own story.</h3>
+        <p>Fashion, style and trends from around the world.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Travel landscape">
+      <div class="card-content">
+        <span class="category">Travel</span>
+        <h3>Somewhere worth discovering.</h3>
+        <p>Places, adventures and experiences.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800" alt="Food">
+      <div class="card-content">
+        <span class="category">Food & Culture</span>
+        <h3>Good food. Great stories.</h3>
+        <p>Food discoveries and culture from everywhere.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section creator-section" id="creators">
+  <div class="section-heading">
+    <h2>THE <span>CREATOR ZONE.</span></h2>
+    <small>05 / YOUR MOMENT</small>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="card-content">
+        <span class="category">Get Featured</span>
+        <h3>Your talent deserves an audience.</h3>
+        <p>A space for creators to showcase their work and grow their reach.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="card-content">
+        <span class="category">Brand Promotions</span>
+        <h3>Let's make something happen.</h3>
+        <p>Promotional opportunities and brand collaborations.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="card-content">
+        <span class="category">Collaborate</span>
+        <h3>Good things happen together.</h3>
+        <p>Connect with creators, audiences and brands.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">NEXAURA.</div>
+  <p>BEYOND THE HEADLINES.</p>
+  <p>Stories. Culture. Entertainment.</p>
+  <p>© 2026 NEXAURA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
