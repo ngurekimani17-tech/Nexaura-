@@ -347,7 +347,54 @@ footer p {
   </div>
 </section>
 
+
 <section class="section" id="news">
+  <div class="section-heading">
+    <h2>THE <span>BUZZ.</span></h2>
+    <small>01 / WHAT'S HAPPENING</small>
+  </div>
+
+  <div class="news-grid" id="news-feed">
+    Loading stories...
+  </div>
+</section>
+
+<script>
+async function loadArticles() {
+  const feed = document.getElementById("news-feed");
+
+  try {
+    const response = await fetch("./articles.json");
+    const articles = await response.json();
+
+    feed.innerHTML = "";
+
+    articles.forEach(article => {
+      const card = document.createElement("article");
+      card.className = "news-card";
+
+      card.innerHTML = `
+        <img src="${article.image}" alt="">
+        <div class="card-content">
+          <span class="category">${article.category}</span>
+          <h3>${article.title}</h3>
+          <p>${article.excerpt}</p>
+          <a href="article.html?id=${encodeURIComponent(article.id)}">
+            Read story →
+          </a>
+        </div>
+      `;
+
+      feed.appendChild(card);
+    });
+  } catch (error) {
+    feed.textContent = "Stories could not load.";
+  }
+}
+
+loadArticles();
+</script>
+
   <div class="section-heading">
     <h2>THE <span>BUZZ.</span></h2>
     <small>01 / WHAT'S HAPPENING</small>
